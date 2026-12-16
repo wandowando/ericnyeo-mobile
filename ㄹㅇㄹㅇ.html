@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Nam — Mood & Albums</title>
+<meta name="claude:search" content="An unofficial English-language fan website about singer-songwriter Eric Nam, made as a student design project. Visitors scroll through an editorial, magazine-style page with a full-screen photo hero, three featured songs with their covers, a sliding discography, and a short FAQ. Dark photographic sections alternate with white editorial ones, set in a large serif with a clean sans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,800&family=Baskervville:ital,wght@0,400..700;1,400..700&family=Geist:wght@400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@600&text=%E3%80%8C%E3%80%8D%E4%B8%AD&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Pretendard';src:url(pretendard-subset.woff2) format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:dark;--ink:#fff;--bg:#000;--paper:#fff;--soft:#F4F4F4;--grey:#605F5F;--mute:#9A9A9A;--serif:'Baskervville',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--num:'Geist','Inter',sans-serif;--ko:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--logo:'Archivo','Inter',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ko{font-family:var(--ko)}
+.wrap{max-width:1344px;margin:0 auto;padding:0 48px}
+.cap{font-size:12px;font-weight:600;letter-spacing:-.01em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid currentColor;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;background:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:#fff;color:#000}
+.fade{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.fade.in{opacity:1;transform:none}
+@media(max-width:760px){.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fade{opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="melt" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer></filter></defs></svg>
+
+<!-- HEADER -->
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;transition:background .35s,height .35s,backdrop-filter .35s}
+.hd.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:64px}
+.logo{display:flex;align-items:baseline;line-height:1.3;white-space:nowrap}
+.logo b{font:800 30px/1.3 var(--logo);font-stretch:125%;letter-spacing:-.03em}
+.logo i{font:500 30px/1.3 var(--logo);font-stretch:125%;font-style:normal;letter-spacing:-.01em;margin-left:1px;filter:url(#melt)}
+.logo sup{align-self:flex-start;font:800 33px/1 var(--logo);margin-left:2px;top:0}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:34px}
+.nav a{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding:14px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:#fff;transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.menu{display:none;min-height:44px;padding:0 14px;border:1px solid #fff;background:none;font-size:12px;font-weight:600;text-transform:uppercase;cursor:pointer}
+@media(max-width:860px){.hd{padding:0 20px}.nav{position:fixed;inset:0;transform:none;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}.nav a{font:500 40px/1.2 var(--serif);text-transform:none;letter-spacing:-.03em}body.open .nav{opacity:1;pointer-events:auto}.menu{display:inline-flex;align-items:center;position:relative;z-index:2}.hd .listen{display:none}.logo b,.logo i{font-size:24px}.logo sup{font-size:26px}}
+</style>
+<header class="hd" id="hd">
+<a class="logo" href="#home" aria-label="Ericnyeo — home"><b>Eric</b><i>nyeo</i><sup aria-hidden="true">*</sup></a>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="#home">Home</a><a href="#about">About</a><a href="#songs">Songs</a><a href="#discography">Discography</a><a href="#faq">FAQ</a>
+</nav>
+<a class="btn listen" href="https://music.apple.com/artist/595893565" target="_blank" rel="noopener">Listen now <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5"/></svg></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;height:100vh;min-height:680px;max-height:1000px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.05) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.75))}
+.hero .sub{position:absolute;top:96px;left:48px;right:48px;display:flex;justify-content:space-between;color:rgba(255,255,255,.8)}
+.hero .sub span{width:400px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3)}
+.hero .sub .ko{font-size:13px;font-weight:600}
+.hero .sub span+span{width:300px;text-align:right}
+.facts{position:absolute;top:33%;left:48px;margin:0;display:grid;grid-template-columns:repeat(2,150px);gap:22px 24px}
+.facts dt{font-size:11px;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.facts dd{margin:4px 0 0;font:600 20px/1.2 var(--num);letter-spacing:-.04em}
+.chip{position:absolute;top:36%;right:48px;display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;line-height:1.4}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}.eq i{width:3px;background:#fff;animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:9px}.eq i:nth-child(2){height:16px;animation-delay:-.4s}.eq i:nth-child(3){height:6px;animation-delay:-.7s}.eq i:nth-child(4){height:12px;animation-delay:-.2s}
+@keyframes eq{to{transform:scaleY(.35)}}
+.eq i{transform-origin:bottom}
+.hl{position:absolute;left:48px;bottom:30%;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.hl h2{margin:0;font:500 40px/1 var(--serif);letter-spacing:-.03em}
+.hl p{margin:0;font-size:14px;font-weight:600;line-height:1.45;text-transform:uppercase;letter-spacing:-.03em;color:rgba(255,255,255,.85)}
+.hl .btn{border:0;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-size:12px;min-height:40px}
+.card{position:absolute;right:48px;bottom:30%;width:380px;padding:20px 22px 24px;background:rgba(0,0,0,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:14px}
+.bar{height:1px;background:rgba(255,255,255,.2)}.bar i{display:block;height:1px;background:#fff;width:0}
+.card .row{display:flex;align-items:center;justify-content:space-between}
+.card .row button{width:44px;height:44px;margin:-12px 0;background:none;border:0;cursor:pointer}
+.card .row button:first-child{margin-left:-14px}
+.card h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.04em}
+.card p{margin:0;font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.04em;color:rgba(255,255,255,.72);min-height:42px}
+.card .t{transition:opacity .35s}
+.hero h1{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font:600 clamp(88px,18vw,260px)/.9 var(--serif);letter-spacing:-.05em;white-space:nowrap}
+.hero h1 span{display:inline-block;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(60%);opacity:0}}
+@media(max-width:1000px){.chip,.card,.hero .sub span+span{display:none}}
+@media(max-width:760px){.facts,.hero .sub{display:none}.hl{left:20px;bottom:150px}}
+</style>
+<section class="hero" id="home">
+<img src="hero.jpg" alt="Eric Nam seated cross-legged on a wooden armchair beside a houseplant" fetchpriority="high">
+<div class="shade"></div>
+<div class="sub cap"><span class="ko">에릭녀(이해린)의 팬심을 가득 담아 만든 팬 페이지</span><span>An editorial on Eric Nam</span></div>
+<dl class="facts">
+<div><dt>Born</dt><dd>Atlanta, GA</dd></div>
+<div><dt>Debut</dt><dd>Seoul, 2013</dd></div>
+<div><dt>Records</dt><dd>4 EPs · 4 LPs</dd></div>
+<div><dt>Sings in</dt><dd>KR &amp; EN</dd></div>
+</dl>
+<div class="chip"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><span class="cap" style="color:rgba(255,255,255,.7)">Mood of the week</span><br><b style="font-size:14px;letter-spacing:-.03em">“Psycho” — Confessions of a Lonely Heart</b></div></div>
+<div class="hl">
+<h2>Singer-Songwriter</h2>
+<p>Warm by nature.<br>Bilingual by heart.<br>Honest in every take.</p>
+<a class="btn" href="#about">More about Eric</a>
+</div>
+<div class="card" aria-live="polite">
+<div class="bar"><i id="prog"></i></div>
+<div class="row"><div><button id="prev" aria-label="Previous record"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6H2M5 3L2 6l3 3"/></svg></button><button id="next" aria-label="Next record"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg></button></div><span id="cnt" style="font-size:12px;font-weight:500">01/05</span></div>
+<div class="t" id="ct"><h3>House on a Hill — 2023</h3><p>His third studio album — songs about what happiness really means.</p></div>
+</div>
+<h1 aria-label="Eric Nam"><span>Eric</span> <span style="animation-delay:.12s">Nam</span></h1>
+</section>
+
+<!-- ABOUT / LYRIC -->
+<style>
+.about{padding:160px 0}
+.about .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.about .pic{grid-column:1/5;display:flex;flex-direction:column;gap:32px;align-items:flex-start}
+.about .pic div{position:relative;width:300px;max-width:100%;aspect-ratio:1;overflow:hidden}
+.about .pic img{width:100%;height:100%;object-fit:cover;object-position:66% 20%;transition:transform 1.2s}
+.about .pic div:hover img{transform:scale(1.05)}
+.about .pic em{position:absolute;left:18px;bottom:14px;font:italic 32px var(--serif);letter-spacing:-.03em}
+.lyric{grid-column:6/13;margin:0;display:flex;flex-direction:column;gap:40px}
+.lyric p{margin:0;font:700 clamp(30px,3.4vw,46px)/1.25 var(--ko);letter-spacing:-.03em;white-space:pre-line}
+.lyric p .w{opacity:.22;transition:opacity .25s}.lyric p .w.on{opacity:1}
+.lyric .todo{font-size:13px;color:var(--mute);border:1px dashed #555;padding:10px 14px;align-self:flex-start}
+.lyric figcaption{display:flex;align-items:center;gap:14px}
+.lyric figcaption img{width:44px;height:44px;object-fit:cover}
+.lyric figcaption span{font:600 17px 'Inter','Noto Sans KR','Pretendard',sans-serif;letter-spacing:-.03em}
+.lyric figcaption small{display:block;font:500 13px var(--sans);color:var(--mute)}
+@media(max-width:900px){.about{padding:100px 0}.about .pic,.lyric{grid-column:1/-1}}
+</style>
+<section class="about" id="about">
+<div class="wrap g">
+<div class="pic fade">
+<div><img src="about.jpg" alt="Eric Nam in a red plaid sleeveless shirt, seated on a bed and looking over his shoulder" loading="lazy"><em>Eric</em></div>
+<a class="btn" href="#songs">Explore the music</a>
+</div>
+<figure class="lyric">
+<!-- Psycho 하이라이트 가사를 아래 <p> 안에 직접 입력하세요. 줄바꿈은 그대로 반영되고, 스크롤할 때 단어마다 차례로 밝아집니다. -->
+<p id="lyric" class="ko">Psycho의 하이라이트 가사를
+이 자리에 직접 넣어주세요.</p>
+<span class="todo ko">가사 자리 · index.html의 id="lyric" 문단을 수정하세요</span>
+<figcaption><img src="psycho.jpg" alt=""><div><span>— 「Psycho」 中</span><small>Confessions of a Lonely Heart · 2026</small></div></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- SELECTED SONGS -->
+<style>
+.song{position:sticky;top:0;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.song .big{position:absolute;left:50%;top:50%;white-space:nowrap;letter-spacing:-.05em;color:rgba(255,255,255,.16);transform:translate(-50%,-50%);will-change:transform;pointer-events:none}
+.song .big.en{font:500 clamp(140px,19vw,280px)/1 var(--serif)}
+.song .big.ko{font:700 clamp(120px,16vw,240px)/1 var(--ko)}
+.song .top{position:absolute;top:96px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;color:rgba(255,255,255,.72)}
+.song figure{position:relative;margin:0;width:min(500px,74vw,62vh);display:flex;flex-direction:column;gap:12px}
+.song figure img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.song figcaption{display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;letter-spacing:-.04em}
+.song figcaption small{font-size:12px;font-weight:500;color:rgba(255,255,255,.75)}
+@media(max-width:760px){.song .top{top:84px;left:20px;right:20px;flex-direction:column;gap:4px}}
+</style>
+<div id="songs">
+<section class="song" style="background:#2C1411">
+<div class="big en" aria-hidden="true">Psycho</div>
+<div class="top cap"><span>Selected song — 01 / 03</span><span>Title track · Confessions of a Lonely Heart</span></div>
+<figure><img src="psycho.jpg" alt="Psycho cover art — black-and-white close-up of Eric Nam" loading="lazy"><figcaption><span>Psycho</span><small>Oct 16, 2026</small></figcaption></figure>
+</section>
+<section class="song" style="background:#151E2B">
+<div class="big ko" aria-hidden="true">천국의 문</div>
+<div class="top cap"><span>Selected song — 02 / 03</span><span>Lead single · Cloud 9 (debut EP)</span></div>
+<figure><img src="cloud9.jpg" alt="Cover of Cloud 9, Eric Nam’s first mini album, titled 천국의 문" loading="lazy"><figcaption><span><span class="ko">천국의 문</span> (Heaven’s Door)</span><small>Jan 23, 2013</small></figcaption></figure>
+</section>
+<section class="song" style="background:#1E2A22">
+<div class="big ko" aria-hidden="true">봄인가 봐</div>
+<div class="top cap"><span>Selected song — 03 / 03</span><span>Duet with Wendy · SM Station</span></div>
+<figure><img src="springlove.jpg" alt="SM Station cover for 봄인가 봐 (Spring Love) by Eric Nam and Wendy" loading="lazy"><figcaption><span><span class="ko">봄인가 봐</span> (Spring Love) — with Wendy</span><small>Mar 4, 2016</small></figcaption></figure>
+</section>
+</div>
+
+<!-- DISCOGRAPHY -->
+<style>
+.disco{position:relative;z-index:1;background:var(--paper);color:#000;padding:140px 0 120px}
+.disco .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;align-items:end;margin-bottom:64px}
+.disco .head>div{grid-column:1/8;display:flex;flex-direction:column;gap:20px}
+.disco h2,.faq h2{margin:0;font-size:clamp(44px,5.4vw,72px);font-weight:600;line-height:1;letter-spacing:-.05em}
+.disco .head p{grid-column:9/13;margin:0;font-weight:500;letter-spacing:-.04em;color:var(--grey)}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(48px,calc((100vw - 1248px)/2)) 8px;scrollbar-width:none;scroll-padding-inline:max(48px,calc((100vw - 1248px)/2))}
+.rail::-webkit-scrollbar{display:none}
+.rec{flex:none;width:620px;scroll-snap-align:start;background:var(--soft);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;transition:transform .4s}
+.rec:hover{transform:translateY(-6px)}
+.rec>div{display:flex;flex-direction:column;gap:14px}
+.rec .cap{color:var(--grey)}
+.rec h3{margin:0;font:600 36px/1 var(--num);letter-spacing:-.04em}
+.rec p{margin:0;font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.04em;color:var(--grey)}
+.rec .d{margin-top:auto}
+.rec b{font:600 28px var(--num);letter-spacing:-.04em}
+.rec img{width:240px;height:240px;object-fit:cover}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:40px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;transition:transform .2s}
+.ctl button:hover{transform:scale(1.08)}
+.ctl span{font:500 13px var(--num);min-width:64px;text-align:center}
+@media(max-width:900px){.disco{padding:100px 0}.disco .head>div,.disco .head p{grid-column:1/-1}.rail{padding:0 20px 8px;scroll-padding-inline:20px}.rec{width:84vw;grid-template-columns:1fr}.rec img{width:100%;height:auto;aspect-ratio:1;order:-1}}
+</style>
+<section class="disco" id="discography">
+<div class="wrap head fade">
+<div><span class="cap" style="color:#767676">Discography</span><h2>Five records,<br>one voice.</h2></div>
+<p class="ko" style="letter-spacing:-.02em">에릭녀(이해린)의 최애 앨범은 There and Back Again입니다. 강추!</p>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Discography, scroll sideways">
+<article class="rec"><div><span class="cap">Studio album · 2023</span><h3>House on a Hill</h3><p>His third studio album — songs about what happiness really means.</p><span class="cap d">Released</span><b>Sep 8, 2023</b></div><img src="house-on-a-hill.jpg" alt="House on a Hill cover" loading="lazy"></article>
+<article class="rec"><div><span class="cap">Studio album · 2022</span><h3>There and Back Again</h3><p>Seven tracks — his first album as an independent artist.</p><span class="cap d">Released</span><b>Jan 7, 2022</b></div><img src="there-and-back-again.jpg" alt="There and Back Again cover" loading="lazy"></article>
+<article class="rec"><div><span class="cap">Reimagined · 2023</span><h3>There and Back Again (Reimagined)</h3><p>The 2022 album rearranged with keyboardist-producer DOCSKIM.</p><span class="cap d">Released</span><b>Mar 3, 2023</b></div><img src="tabaa-reimagined.jpg" alt="There and Back Again (Reimagined) cover" loading="lazy"></article>
+<article class="rec"><div><span class="cap">Studio album · 2019</span><h3>Before We Begin</h3><p>His first all-English studio album.</p><span class="cap d">Released</span><b>Nov 14, 2019</b></div><img src="before-we-begin.jpg" alt="Before We Begin cover" loading="lazy"></article>
+<article class="rec"><div><span class="cap">Live album · 2025</span><h3>Live from London</h3><p>Recorded at the Hammersmith Apollo on the House on a Hill World Tour — his first live album.</p><span class="cap d">Released</span><b>Apr 16, 2025</b></div><img src="live-from-london.jpg" alt="Live from London cover" loading="lazy"></article>
+</div>
+<div class="ctl"><button id="rp" aria-label="Previous record"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 6H2M5 3L2 6l3 3"/></svg></button><span id="rc">01 / 05</span><button id="rn" aria-label="Next record"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg></button></div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{position:relative;z-index:1;background:var(--paper);color:#000;padding:40px 0 140px}
+.faq .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.faq .q{grid-column:1/9}
+.faq .q>p{margin:20px 0 56px;font-weight:500;letter-spacing:-.04em;color:var(--grey)}
+details{border-top:1px solid #E2E2E2;padding:20px 0}details:last-child{border-bottom:1px solid #E2E2E2}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:18px;font-weight:600;letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .3s;flex:none}details[open] summary svg{transform:rotate(45deg)}
+details p{margin:8px 0 0;max-width:560px;font-size:15px;font-weight:500;line-height:1.5;letter-spacing:-.04em;color:var(--grey)}
+.faq aside{grid-column:10/13;align-self:end;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.faq aside img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%}
+.faq aside .btn{background:#000;color:#fff;border-color:#000}.faq aside .btn:hover{background:#333}
+@media(max-width:900px){.faq .q,.faq aside{grid-column:1/-1}.faq aside img{max-width:320px}}
+</style>
+<section class="faq" id="faq">
+<div class="wrap g">
+<div class="q fade">
+<h2>Liner notes,<br>answered.</h2>
+<p>A quick guide for anyone pressing play for the first time.</p>
+<div id="acc">
+<details open><summary>Where should a new listener start?<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Try There and Back Again (2022) — seven tracks of warm, neo-soul–leaning R&amp;B. Then go back to Before We Begin, his first all-English album.</p></details>
+<details><summary>Does he sing in Korean or English?<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Both. He debuted in Seoul with Korean-language EPs; Before We Begin (2019) was his first all-English album.</p></details>
+<details><summary>When did it all begin?<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>January 23, 2013, with the EP Cloud 9 and its lead single “Heaven’s Door.”</p></details>
+<details><summary>What is House on a Hill?<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>His third studio album, released September 8, 2023, named for its title track.</p></details>
+<details><summary>Where is he from?<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Atlanta, Georgia.</p></details>
+</div>
+</div>
+<aside class="fade">
+<img src="hero.jpg" alt="" loading="lazy">
+<span style="font-size:15px;font-weight:500;letter-spacing:-.04em;color:var(--grey)">Still deciding what to play first?</span>
+<a class="btn" href="#discography">Listen now</a>
+</aside>
+</div>
+</section>
+
+<!-- CLOSING -->
+<style>
+.close{position:relative;z-index:1;background:#000;padding:48px 48px 56px;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.close .top,.close .stats{display:flex;justify-content:space-between;color:rgba(255,255,255,.65)}
+.close .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:480px}
+.close .stage img{position:absolute;width:280px;height:340px;object-fit:cover;object-position:50% 30%}
+.close .words{position:relative;display:flex;justify-content:center;width:100%;font:500 clamp(64px,11vw,170px)/1 var(--serif);letter-spacing:-.05em;white-space:nowrap;mix-blend-mode:difference}
+.close .words span{will-change:transform}
+.close .stage .btn{position:absolute;bottom:0}
+.close .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:14px}
+.close .stats span:last-child{text-align:right}
+@media(max-width:760px){.close{padding:40px 20px}.close .stats{grid-template-columns:1fr 1fr}.close .stats span:last-child{text-align:left}.close .stage img{width:200px;height:250px}}
+</style>
+<section class="close">
+<div class="top cap"><span>Since 2013</span><span>Singer-songwriter</span></div>
+<div class="stage" id="stage">
+<img src="hero.jpg" alt="" loading="lazy">
+<div class="words" aria-label="Press play"><span id="w1">Press</span>&nbsp;<span id="w2">Play</span></div>
+<a class="btn" href="#songs">Start listening</a>
+</div>
+<div class="stats cap"><span>Since 2013</span><span>Atlanta → Seoul</span><span>Korean &amp; English</span><span>8 records</span></div>
+</section>
+
+<!-- FOOTER -->
+<style>
+.ft{position:relative;z-index:1;background:#EEEEEE;color:#000;padding:96px 0 0;overflow:hidden}
+.ft .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px}
+.ft form{grid-column:1/6;display:flex;flex-direction:column;gap:14px}
+.ft h2{margin:0;font-size:30px;font-weight:600;letter-spacing:-.04em}
+.ft input{height:48px;border:0;background:#E0E0E0;padding:0 14px;font:16px var(--sans);color:#000}
+.ft form button{height:48px;border:0;background:#000;color:#fff;font-size:12px;font-weight:600;text-transform:uppercase;cursor:pointer}
+.ft .msg{min-height:20px;font-size:13px;color:var(--grey)}
+.ft .links{grid-column:8/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-content:start;font-size:16px;font-weight:500;letter-spacing:-.04em;line-height:1.9}
+.ft .links div{display:flex;flex-direction:column}.ft .links a:hover{opacity:.55}
+.ft .credit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--grey)}
+.ft .logo{color:#000}.ft .logo b,.ft .logo i{font-size:24px}.ft .logo sup{font-size:26px}
+.ft .giant{margin-top:80px;text-align:center;font:500 clamp(96px,20vw,300px)/.78 var(--serif);letter-spacing:-.05em;color:#D6D6D6;white-space:nowrap;transform:translateY(14%)}
+@media(max-width:900px){.ft form,.ft .links{grid-column:1/-1}}
+</style>
+<footer class="ft">
+<div class="wrap g">
+<form id="sub" novalidate>
+<h2>Stay in the loop.</h2>
+<span style="font-size:13px;font-weight:500;color:var(--grey)">New moods, notes and listening guides — straight to your inbox.</span>
+<label for="em" style="position:absolute;left:-9999px">Email address</label>
+<input id="em" type="email" placeholder="name@email.com" autocomplete="email">
+<button type="submit">Subscribe</button>
+<span class="msg" id="msg" role="status"></span>
+<span class="cap" style="color:var(--grey);line-height:1.6">An unofficial fan editorial · Student project</span>
+<div class="credit"><span class="logo" aria-label="Ericnyeo"><b>Eric</b><i>nyeo</i><sup aria-hidden="true">*</sup></span><span class="cap">Designed by ericnyeo</span></div>
+</form>
+<div class="links">
+<div><a href="#home">Home</a><a href="#about">About</a><a href="#songs">Songs</a><a href="#discography">Discography</a><a href="#faq">FAQ</a></div>
+<div><a href="https://music.apple.com/artist/595893565" target="_blank" rel="noopener">Apple Music</a><a href="https://open.spotify.com/search/Eric%20Nam" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/results?search_query=Eric+Nam" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/ericnamofficial" target="_blank" rel="noopener">X (Twitter)</a></div>
+</div>
+</div>
+<!-- OPEN ON MOBILE (QR + link) -->
+<div class="wrap mob"><a href="https://wandowando.github.io/ericnyeo-fanpage/" target="_blank" rel="noopener"><img src="qr.png" alt="QR code that opens the Ericnyeo fan page" width="96" height="96"><span><span class="cap">Open on mobile</span><b>모바일로 열기 · QR을 스캔하거나 링크를 누르세요</b><u>wandowando.github.io/ericnyeo-fanpage</u></span></a></div>
+<style>
+.ft .mob{margin-top:56px}
+.ft .mob a{display:flex;align-items:center;gap:24px;padding-top:32px;border-top:1px solid #D6D6D6;color:#000}
+.ft .mob img{width:96px;height:96px;flex:none;background:#fff;padding:6px;image-rendering:pixelated}
+.ft .mob a>span{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ft .mob .cap{color:var(--grey)}
+.ft .mob b{font:600 17px/1.4 var(--ko);letter-spacing:-.02em}
+.ft .mob u{font:500 15px var(--sans);text-underline-offset:4px;overflow-wrap:anywhere}
+.ft .mob a:hover u{opacity:.55}
+</style>
+<div class="giant" aria-hidden="true">Eric Nam</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// header + menu
+const hd=$('#hd'),menu=$('#menu');
+const onScroll=()=>hd.classList.toggle('solid',scrollY>60);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+menu.addEventListener('click',()=>{const o=document.body.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('open');menu.setAttribute('aria-expanded',false);menu.textContent='Menu'}));
+
+// hero record card
+const recs=[
+['House on a Hill — 2023','His third studio album — songs about what happiness really means.'],
+['There and Back Again — 2022','Seven tracks — his first album as an independent artist.'],
+['There and Back Again (Reimagined) — 2023','The 2022 album rearranged with DOCSKIM.'],
+['Before We Begin — 2019','His first all-English studio album.'],
+['Live from London — 2025','His first live album, recorded at the Hammersmith Apollo.']];
+let ri=0,start=performance.now();const DUR=6000,ct=$('#ct'),prog=$('#prog'),cnt=$('#cnt');
+const show=i=>{ri=(i+recs.length)%recs.length;ct.style.opacity=0;setTimeout(()=>{ct.querySelector('h3').textContent=recs[ri][0];ct.querySelector('p').textContent=recs[ri][1];cnt.textContent=String(ri+1).padStart(2,'0')+'/'+String(recs.length).padStart(2,'0');ct.style.opacity=1},250);start=performance.now()};
+$('#prev').addEventListener('click',()=>show(ri-1));$('#next').addEventListener('click',()=>show(ri+1));
+const tick=t=>{const p=Math.min((t-start)/DUR,1);prog.style.width=(p*100)+'%';if(p>=1&&!reduce)show(ri+1);requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+
+// fade-in on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+// lyric: words light up while scrolling
+const ly=$('#lyric');
+ly.innerHTML=ly.textContent.trim().split('\n').map(l=>l.trim().split(/\s+/).map(w=>'<span class="w">'+w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>').join(' ')).join('\n');
+const words=[...ly.querySelectorAll('.w')];
+
+// songs: giant word drifts
+const songs=[...document.querySelectorAll('.song')];
+// closing: words split apart
+const stage=$('#stage'),w1=$('#w1'),w2=$('#w2');
+
+const frame=()=>{
+ const vh=innerHeight;
+ const r=ly.getBoundingClientRect();
+ const p=Math.min(Math.max((vh*0.85-r.top)/(r.height+vh*0.35),0),1);
+ const n=Math.round(p*words.length);
+ words.forEach((w,i)=>w.classList.toggle('on',reduce||i<n));
+ if(!reduce){
+  songs.forEach(s=>{const b=s.getBoundingClientRect();const q=(vh-b.top)/(vh+b.height);s.querySelector('.big').style.transform=`translate(calc(-50% + ${(0.5-q)*30}vw),-50%)`});
+  const sr=stage.getBoundingClientRect();const k=Math.min(Math.max((vh-sr.top)/(vh+sr.height),0),1);
+  const gap=Math.max(0,(k-0.25))*Math.min(innerWidth*0.55,620);
+  w1.style.transform=`translateX(${-gap/2}px)`;w2.style.transform=`translateX(${gap/2}px)`;
+ }
+};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})},{passive:true});
+addEventListener('resize',frame);frame();
+
+// discography scroller
+const rail=$('#rail'),cards=[...rail.children],rc=$('#rc');
+const cur=()=>{let best=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.getBoundingClientRect().left-rail.getBoundingClientRect().left-parseFloat(getComputedStyle(rail).scrollPaddingInlineStart||0));if(x<d){d=x;best=i}});return best};
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'start'})};
+$('#rp').addEventListener('click',()=>go(cur()-1));$('#rn').addEventListener('click',()=>go(cur()+1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+rail.addEventListener('scroll',()=>{rc.textContent=String(cur()+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')},{passive:true});
+
+// FAQ: one open at a time
+const ds=[...document.querySelectorAll('#acc details')];
+ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})}));
+
+// newsletter (demo only)
+$('#sub').addEventListener('submit',e=>{e.preventDefault();const v=$('#em').value.trim();$('#msg').textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks — this is a demo form, so nothing was sent.':'Please enter a valid email address.'});
+}
+</script>
+<style id="mobile-simple">
+/* MOBILE VERSION (<=600px): simplified content */
+@media(max-width:600px){
+.song{position:relative;height:auto;min-height:0;padding:150px 20px 72px}
+.song .big{display:none}
+.song figure{width:100%}
+.disco{padding:72px 0}.disco .head{margin-bottom:32px}
+.rec{padding:20px;gap:18px}.rec p,.rec .d{display:none}.rec h3{font-size:28px}
+.faq{padding:24px 0 72px}.faq .q>p{margin:14px 0 28px}
+.faq details:nth-of-type(n+4),.faq aside{display:none}
+.close{min-height:0;padding:56px 20px 48px}.close .stats{display:none}.close .stage{min-height:380px}
+.ft{padding-top:56px}.ft form>h2,.ft form>span:not(.cap),.ft form>input,.ft form>button{display:none}.ft .giant{margin-top:40px}
+}
+</style>
+</body>
+</html>
